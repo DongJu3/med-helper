@@ -1,0 +1,151 @@
+{
+  "generated": "2026-12-05 15:33",
+  "note": "가상 데이터만 사용. 앱의 실제 분석 로직(/api/analyze, /api/analyze-image)을 한 번씩 실행한 응답을 그대로 저장. 키·토큰·요청 헤더는 저장하지 않음.",
+  "fixtures": [
+    {
+      "id": "text-normal",
+      "description": "정상 텍스트 입력 (시연 1~4단계: 복용표, 쉬운 말 풀이, 체크)",
+      "endpoint": "/api/analyze",
+      "input": {
+        "type": "text",
+        "source_file": "samples/input_1.txt",
+        "text": "[복약안내] 가상 처방 예시\n예시약A정 1정씩 1일 3회 아침·점심·저녁 식후 30분, 5일분\n예시약B캡슐 1캡슐씩 1일 3회 매 식후 30분, 5일분\n예시약C시럽 10mL씩 1일 3회 식후 30분, 5일분. 흔들어서 복용하세요.\n"
+      },
+      "status": 200,
+      "response": {
+        "medicines": [
+          {
+            "days": "5일",
+            "dose": "1정",
+            "how_to": "30분 후에 드세요",
+            "name": "예시약A정",
+            "note": "",
+            "source_text": "예시약A정 1정씩 1일 3회 아침·점심·저녁 식후 30분, 5일분",
+            "times": [
+              "아침 식후",
+              "점심 식후",
+              "저녁 식후"
+            ],
+            "uncertain": false
+          },
+          {
+            "days": "5일",
+            "dose": "1캡슐",
+            "how_to": "30분 후에 드세요",
+            "name": "예시약B캡슐",
+            "note": "",
+            "source_text": "예시약B캡슐 1캡슐씩 1일 3회 매 식후 30분, 5일분",
+            "times": [
+              "아침 식후",
+              "점심 식후",
+              "저녁 식후"
+            ],
+            "uncertain": false
+          },
+          {
+            "days": "5일",
+            "dose": "10mL",
+            "how_to": "흔들어서 30분 후에 드세요",
+            "name": "예시약C시럽",
+            "note": "",
+            "source_text": "예시약C시럽 10mL씩 1일 3회 식후 30분, 5일분. 흔들어서 복용하세요.",
+            "times": [
+              "아침 식후",
+              "점심 식후",
+              "저녁 식후"
+            ],
+            "uncertain": false
+          }
+        ],
+        "message": "",
+        "unreadable": false
+      }
+    },
+    {
+      "id": "text-incomplete",
+      "description": "불완전한 입력: 용량·일수 누락 → \"확인 필요\" (시연 5단계)",
+      "endpoint": "/api/analyze",
+      "input": {
+        "type": "text",
+        "source_file": "samples/input_2.txt",
+        "text": "[복약안내] 가상 처방 예시\n예시약A정 1일 2회 아침·저녁 식후, 7일분\n예시약B정 1정씩 취침 전 1회\n"
+      },
+      "status": 200,
+      "response": {
+        "medicines": [
+          {
+            "days": "7일",
+            "dose": "",
+            "how_to": "",
+            "name": "예시약A정",
+            "note": "확인 필요: 한 번에 먹는 양이 원문에 없음",
+            "source_text": "예시약A정 1일 2회 아침·저녁 식후, 7일분",
+            "times": [
+              "아침 식후",
+              "저녁 식후"
+            ],
+            "uncertain": true
+          },
+          {
+            "days": "",
+            "dose": "1정",
+            "how_to": "",
+            "name": "예시약B정",
+            "note": "확인 필요",
+            "source_text": "예시약B정 1정씩 취침 전 1회",
+            "times": [
+              "취침 전"
+            ],
+            "uncertain": true
+          }
+        ],
+        "message": "",
+        "unreadable": false
+      }
+    },
+    {
+      "id": "photo-partial",
+      "description": "사진 입력: 예시약D 용량 부분만 흐린 가상 사진 → [읽을 수 없음], \"확인 필요\" (시연 1·5단계)",
+      "endpoint": "/api/analyze-image",
+      "input": {
+        "type": "image",
+        "file": "demo/image_3_partial.png",
+        "original": "samples/image_3_partial.png"
+      },
+      "transcript": "[복약안내] 가슍 처방 예시\n예시약C정 1정식 1일 2회 아침.저녁 식후, 7일분\n예시약D? [읽을 수 없음] [읽을 수 없음] 취침 전, 7일분",
+      "status": 200,
+      "response": {
+        "medicines": [
+          {
+            "days": "7일",
+            "dose": "1정",
+            "how_to": "",
+            "name": "예시약C정",
+            "note": "",
+            "source_text": "예시약C정 1정식 1일 2회 아침.저녁 식후, 7일분",
+            "times": [
+              "아침 식후",
+              "저녁 식후"
+            ],
+            "uncertain": false
+          },
+          {
+            "days": "7일",
+            "dose": "",
+            "how_to": "",
+            "name": "예시약D?",
+            "note": "확인 필요: 약 이름이 불완전함, 복용량과 하루 몇 번 먹는지 확인 필요 / 하루 몇 번 먹는지 적혀 있지 않음",
+            "source_text": "예시약D? [읽을 수 없음] [읽을 수 없음] 취침 전, 7일분",
+            "times": [
+              "취침 전"
+            ],
+            "uncertain": true
+          }
+        ],
+        "message": "",
+        "transcript": "[복약안내] 가슍 처방 예시\n예시약C정 1정식 1일 2회 아침.저녁 식후, 7일분\n예시약D? [읽을 수 없음] [읽을 수 없음] 취침 전, 7일분",
+        "unreadable": false
+      }
+    }
+  ]
+}
