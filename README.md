@@ -283,9 +283,18 @@ Claude Code에서는 `/med-check` 또는 `/med-check missing`으로 실행합니
 
 ## 12. 시연 영상
 
-> 🎬 (시연 영상 링크를 넣을 자리)
->
-> 시연 순서: [`docs/demo-scenario.md`](docs/demo-scenario.md)
+🎬 시연 영상 (약 4분, 구글 드라이브): https://drive.google.com/file/d/13XX-LwHticTHLv3-oRAPMcnecZyLMAzU/view?usp=sharing
+
+영상은 저장해 둔 실제 AI 응답(`demo/fixtures.json`)을 앱 화면에 재생한 것이며, 모든 입력은 가상 데이터입니다.
+
+**영상 구성**
+1. 문제 정의
+2. 시연 3개: 정상 텍스트 입력, 불완전한 입력의 "확인 필요", 사진 입력
+3. 안전 설계
+4. AI 활용·검증
+5. 한계
+
+시연 순서: [`docs/demo-scenario.md`](docs/demo-scenario.md)
 
 ## 13. 참고 문서
 
