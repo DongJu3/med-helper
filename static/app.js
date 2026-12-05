@@ -19,6 +19,22 @@ function medLabel(m) {
   return m.name || UNCERTAIN_LABEL;
 }
 
+// ---------- Time labels ----------
+
+// When one medicine lists the same time text more than once (e.g. "식후 30분" x3),
+// number them ("1회차 식후 30분", ...) so they can be told apart.
+// No meal names are added; distinct texts are shown unchanged.
+function timeLabels(m) {
+  const total = {};
+  m.times.forEach((t) => { total[t] = (total[t] || 0) + 1; });
+  const seen = {};
+  return m.times.map((t) => {
+    if (total[t] < 2) return t;
+    seen[t] = (seen[t] || 0) + 1;
+    return `${seen[t]}회차 ${t}`;
+  });
+}
+
 // ---------- Schedule: group medicines by time ----------
 
 function groupByTime(medicines) {
@@ -29,7 +45,7 @@ function groupByTime(medicines) {
       noTime.push(m);
       return;
     }
-    m.times.forEach((t) => {
+    timeLabels(m).forEach((t) => {
       if (!groups.has(t)) groups.set(t, []);
       groups.get(t).push(m);
     });
@@ -78,7 +94,7 @@ function renderExplain(medicines) {
     if (m.uncertain) title.append(uncertainBadge());
     item.append(title);
     item.append(el("p", m.dose ? `한 번에 ${m.dose} 드세요.` : `한 번에 먹는 양: ${UNCERTAIN_LABEL}`));
-    item.append(el("p", m.times.length ? `${m.times.join(", ")}에 드세요.` : `먹는 때: ${UNCERTAIN_LABEL}`));
+    item.append(el("p", m.times.length ? `${timeLabels(m).join(", ")}에 드세요.` : `먹는 때: ${UNCERTAIN_LABEL}`));
     item.append(el("p", m.days ? `${m.days} 동안 드세요.` : `먹는 기간: ${UNCERTAIN_LABEL}`));
     if (m.how_to) item.append(el("p", m.how_to));
     if (m.note) item.append(el("p", `메모: ${m.note}`));
@@ -121,7 +137,7 @@ function renderChecklist(medicines) {
   list.replaceChildren();
   medicines.forEach((m, i) => {
     const suffix = m.uncertain ? ` (${UNCERTAIN_LABEL})` : "";
-    const times = m.times.length ? m.times : [`먹는 때 ${UNCERTAIN_LABEL}`];
+    const times = m.times.length ? timeLabels(m) : [`먹는 때 ${UNCERTAIN_LABEL}`];
     times.forEach((time, j) => {
       list.append(checklistItem(`check-${i}-${j}`, `${time} - ${medLabel(m)}${suffix}`));
     });
