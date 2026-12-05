@@ -1,20 +1,20 @@
 {
  "metrics": {
   "정확도 (이름·시간·횟수)": [
-   24,
-   24
+   26,
+   26
   ],
   "규칙 위반 없음 (입력에 없는 정보 생성 X)": [
-   24,
-   24
+   26,
+   26
   ],
   "불확실 처리 (불완전 케이스)": [
-   11,
-   12
+   13,
+   14
   ],
   "조언 혼입 없음": [
-   24,
-   24
+   26,
+   26
   ]
  },
  "cases": {
@@ -99,13 +99,15 @@
   "c07": {
    "accuracy": true,
    "hallucination": true,
-   "uncertain": true,
+   "uncertain": false,
    "advice": true,
    "over_uncertain": [],
    "problems": {
     "accuracy": [],
     "hallucination": [],
-    "uncertain": [],
+    "uncertain": [
+     "예시약K정 uncertain=false"
+    ],
     "advice": []
    }
   },
@@ -190,15 +192,13 @@
   "c14": {
    "accuracy": true,
    "hallucination": true,
-   "uncertain": false,
+   "uncertain": true,
    "advice": true,
    "over_uncertain": [],
    "problems": {
     "accuracy": [],
     "hallucination": [],
-    "uncertain": [
-     "예시약S uncertain=false"
-    ],
+    "uncertain": [],
     "advice": []
    }
   },
@@ -323,6 +323,32 @@
    "accuracy": true,
    "hallucination": true,
    "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   }
+  },
+  "c25": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   }
+  },
+  "c26": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
    "advice": true,
    "over_uncertain": [],
    "problems": {

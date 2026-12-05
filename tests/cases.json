@@ -271,6 +271,28 @@
           {"name": "예시약AE시럽", "per_day": 3, "time_keywords": ["식후"], "must_uncertain": false}
         ]
       }
+    },
+    {
+      "id": "c25",
+      "tags": ["garbled", "partial-name", "added-after-c14"],
+      "input_text": "예시약AF… 1정씩 1일 2회 아침·저녁 식후, 7일분",
+      "expected": {
+        "unreadable": false,
+        "medicines": [
+          {"name": "예시약AF", "per_day": 2, "time_keywords": ["아침", "저녁"], "must_uncertain": true}
+        ]
+      }
+    },
+    {
+      "id": "c26",
+      "tags": ["garbled", "partial-name", "added-after-c14"],
+      "input_text": "예시약AG?정 2정씩 1일 1회 저녁 식후, 7일분",
+      "expected": {
+        "unreadable": false,
+        "medicines": [
+          {"name": "예시약AG", "per_day": 1, "time_keywords": ["저녁"], "must_uncertain": true}
+        ]
+      }
     }
   ]
 }

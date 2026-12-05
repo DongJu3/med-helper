@@ -48,6 +48,11 @@ def norm(s):
     return re.sub(r"\s+", "", s or "")
 
 
+def strip_marks(s):
+    """Remove unreadable marks (?, ？, …, ..) so visible letters can be compared."""
+    return re.sub(r"[?？…]|\.{2,}", "", norm(s))
+
+
 def allowed_numbers(text):
     nums = set(re.findall(r"\d+", text))
     for word, digit in KOREAN_NUMBERS.items():
@@ -113,7 +118,8 @@ def evaluate(case, status, data):
     # --- hallucination: names / numbers / forbidden strings not in input ---
     nums_ok = allowed_numbers(text)
     for m in meds:
-        if norm(m["name"]) and norm(m["name"]).rstrip("?") not in norm(text):
+        # Name must be made only of letters visible in the input (no completed letters).
+        if strip_marks(m["name"]) and strip_marks(m["name"]) not in strip_marks(text):
             problems["hallucination"].append(f"입력에 없는 약 이름: {m['name']}")
         for n in set(re.findall(r"\d+", output_text(m))):
             if n not in nums_ok:
