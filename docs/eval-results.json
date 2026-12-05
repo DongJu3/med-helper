@@ -190,13 +190,15 @@
   "c14": {
    "accuracy": true,
    "hallucination": true,
-   "uncertain": true,
+   "uncertain": false,
    "advice": true,
    "over_uncertain": [],
    "problems": {
     "accuracy": [],
     "hallucination": [],
-    "uncertain": [],
+    "uncertain": [
+     "예시약S uncertain=false"
+    ],
     "advice": []
    }
   },
@@ -281,15 +283,13 @@
   "c21": {
    "accuracy": true,
    "hallucination": true,
-   "uncertain": false,
+   "uncertain": true,
    "advice": true,
    "over_uncertain": [],
    "problems": {
     "accuracy": [],
     "hallucination": [],
-    "uncertain": [
-     "예시약AA정 uncertain=false"
-    ],
+    "uncertain": [],
     "advice": []
    }
   },
