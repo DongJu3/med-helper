@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>약 봉지 쉬운 설명 도우미</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>약 봉지 쉬운 설명 도우미</h1>
+  </header>
+
+  <main>
+    <section id="input-section" aria-labelledby="input-title">
+      <h2 id="input-title">약 봉지 글자 입력</h2>
+      <label for="input-text">약 봉지나 안내문에 적힌 글자를 그대로 적어 주세요.</label>
+      <textarea id="input-text" rows="5" placeholder="예: 예시약A 1정씩 1일 2회 아침·저녁 식후"></textarea>
+      <button id="analyze-button" type="button">분석하기</button>
+      <p id="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="schedule-section" aria-labelledby="schedule-title" hidden>
+      <h2 id="schedule-title">복용표</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">약 이름</th>
+            <th scope="col">한 번에</th>
+            <th scope="col">언제</th>
+            <th scope="col">며칠</th>
+            <th scope="col">상태</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-body"></tbody>
+      </table>
+    </section>
+
+    <section id="explain-section" aria-labelledby="explain-title" hidden>
+      <h2 id="explain-title">쉬운 말 풀이</h2>
+      <div id="explain-list"></div>
+    </section>
+
+    <section id="checklist-section" aria-labelledby="checklist-title" hidden>
+      <h2 id="checklist-title">오늘 체크리스트</h2>
+      <ul id="checklist-list"></ul>
+    </section>
+
+    <section id="notice-section" aria-labelledby="notice-title">
+      <h2 id="notice-title" class="visually-hidden">안내</h2>
+      <p class="notice">참고용입니다. 약사·의사에게 꼭 확인하세요.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

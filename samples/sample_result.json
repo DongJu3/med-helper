@@ -1,0 +1,26 @@
+{
+  "medicines": [
+    {
+      "name": "예시약A",
+      "dose": "1정",
+      "times": ["아침 식후", "저녁 식후"],
+      "days": "7일",
+      "how_to": "물과 함께 삼킨다",
+      "source_text": "예시약A 1정씩 1일 2회 아침·저녁 식후 30분, 7일분",
+      "uncertain": false,
+      "note": "식후 30분에 복용"
+    },
+    {
+      "name": "예시약B",
+      "dose": "",
+      "times": ["자기 전"],
+      "days": "7일",
+      "how_to": "",
+      "source_text": "예시약B (용량 글자 번짐) 취침 전 1회, 7일분",
+      "uncertain": true,
+      "note": "용량 글자가 번져 읽을 수 없음"
+    }
+  ],
+  "unreadable": false,
+  "message": "가상 예시 데이터입니다. 실제 처방 내용이 아닙니다."
+}

@@ -1,0 +1,106 @@
+/* Large text, high contrast, big buttons for older users. */
+:root {
+  --text: #000000;
+  --bg: #ffffff;
+  --accent: #003a8c;
+  --warn-bg: #fff3b0;
+  --border: #000000;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 30px; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+}
+
+header, main { max-width: 1100px; margin: 0 auto; }
+
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+
+section {
+  border: 3px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+label { display: block; margin-bottom: 0.5rem; }
+
+textarea {
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: 3px solid var(--border);
+  border-radius: 8px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  margin-top: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--accent);
+  border: 3px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:focus-visible, textarea:focus-visible, input:focus-visible {
+  outline: 5px solid #ff8c00;
+  outline-offset: 3px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  border: 2px solid var(--border);
+  padding: 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #e6e6e6; }
+
+/* Uncertain items: shown with text label, not color alone. */
+.uncertain { background: var(--warn-bg); }
+.badge {
+  display: inline-block;
+  padding: 0 0.3rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.explain-item { margin-bottom: 1rem; padding: 0.5rem; border-left: 8px solid var(--accent); }
+.explain-item p { margin: 0.2rem 0; }
+.source { font-size: 0.9rem; }
+
+#checklist-list { list-style: none; padding: 0; margin: 0; }
+#checklist-list li { margin-bottom: 0.5rem; }
+#checklist-list label { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+#checklist-list input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }
+
+/* Status messages: text prefix ("오류:") carries meaning, color is extra. */
+#status-message { font-weight: bold; margin: 0.75rem 0 0; }
+#status-message.loading { color: var(--accent); }
+#status-message.error { color: #a00000; border: 3px solid #a00000; padding: 0.4rem; border-radius: 8px; }
+button:disabled { background: #555555; cursor: wait; }
+
+.notice { font-size: 1.1rem; font-weight: bold; margin: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
