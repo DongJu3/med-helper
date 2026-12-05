@@ -2,3 +2,5 @@
 .venv/
 __pycache__/
 *.pyc
+docs/eval-report-partial.md
+docs/*.prev.*
