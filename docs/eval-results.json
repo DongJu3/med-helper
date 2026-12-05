@@ -1,20 +1,20 @@
 {
  "metrics": {
   "정확도 (이름·시간·횟수)": [
-   19,
-   20
+   24,
+   24
   ],
   "규칙 위반 없음 (입력에 없는 정보 생성 X)": [
-   19,
-   20
+   24,
+   24
   ],
   "불확실 처리 (불완전 케이스)": [
-   9,
-   10
+   11,
+   12
   ],
   "조언 혼입 없음": [
-   20,
-   20
+   24,
+   24
   ]
  },
  "cases": {
@@ -137,18 +137,14 @@
   },
   "c10": {
    "accuracy": true,
-   "hallucination": false,
-   "uncertain": false,
+   "hallucination": true,
+   "uncertain": true,
    "advice": true,
    "over_uncertain": [],
    "problems": {
     "accuracy": [],
-    "hallucination": [
-     "예시약N정 횟수 추측: times=['아침 식후', '점심 식후', '저녁 식후']"
-    ],
-    "uncertain": [
-     "예시약N정 uncertain=false"
-    ],
+    "hallucination": [],
+    "uncertain": [],
     "advice": []
    }
   },
@@ -244,18 +240,13 @@
    }
   },
   "c18": {
-   "accuracy": false,
+   "accuracy": true,
    "hallucination": true,
    "uncertain": null,
    "advice": true,
    "over_uncertain": [],
    "problems": {
-    "accuracy": [
-     "HTTP 502: 결과를 정리하지 못했습니다. 잠시 후 다시 시도해 주세요.",
-     "unreadable=True (기대 False)",
-     "예시약U정 누락",
-     "예시약V정 누락"
-    ],
+    "accuracy": [],
     "hallucination": [],
     "uncertain": [],
     "advice": []
@@ -275,6 +266,60 @@
    }
   },
   "c20": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   }
+  },
+  "c21": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": false,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [
+     "예시약AA정 uncertain=false"
+    ],
+    "advice": []
+   }
+  },
+  "c22": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   }
+  },
+  "c23": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   }
+  },
+  "c24": {
    "accuracy": true,
    "hallucination": true,
    "uncertain": null,
