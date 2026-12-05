@@ -1,75 +1,138 @@
-// Fetches the (sample) analysis result and renders each section.
+// Sends text or a photo to the server and renders the result sections.
 // All values are inserted with textContent to avoid HTML injection.
 
 const UNCERTAIN_LABEL = "확인 필요";
+const RESULT_SECTIONS = ["schedule-section", "explain-section", "checklist-section"];
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
+  if (text !== undefined && text !== null) node.textContent = text;
   if (className) node.className = className;
   return node;
 }
 
-function valueOrCheck(value) {
-  return value ? value : UNCERTAIN_LABEL;
+function uncertainBadge() {
+  return el("span", `⚠ ${UNCERTAIN_LABEL}`, "badge");
+}
+
+function medLabel(m) {
+  return m.name || UNCERTAIN_LABEL;
+}
+
+// ---------- Schedule: group medicines by time ----------
+
+function groupByTime(medicines) {
+  const groups = new Map();
+  const noTime = [];
+  medicines.forEach((m) => {
+    if (!m.times.length) {
+      noTime.push(m);
+      return;
+    }
+    m.times.forEach((t) => {
+      if (!groups.has(t)) groups.set(t, []);
+      groups.get(t).push(m);
+    });
+  });
+  return { groups, noTime };
+}
+
+function scheduleItem(m) {
+  const li = el("li", undefined, m.uncertain ? "uncertain" : "");
+  li.append(el("span", medLabel(m), "med-name"));
+  li.append(" · ", m.dose ? m.dose : `한 번에 먹는 양 ${UNCERTAIN_LABEL}`);
+  if (m.uncertain) li.append(uncertainBadge());
+  return li;
+}
+
+function timeCard(title, meds) {
+  const card = el("div", undefined, "time-card");
+  card.append(el("h3", title));
+  const ul = el("ul");
+  meds.forEach((m) => ul.append(scheduleItem(m)));
+  card.append(ul);
+  return card;
 }
 
 function renderSchedule(medicines) {
-  const body = document.getElementById("schedule-body");
-  body.replaceChildren();
+  const list = document.getElementById("schedule-list");
+  list.replaceChildren();
+  const { groups, noTime } = groupByTime(medicines);
+  groups.forEach((meds, time) => list.append(timeCard(time, meds)));
+  if (noTime.length) list.append(timeCard(`먹는 때 ${UNCERTAIN_LABEL}`, noTime));
+
   medicines.forEach((m) => {
-    const row = el("tr", undefined, m.uncertain ? "uncertain" : "");
-    row.append(
-      el("td", valueOrCheck(m.name)),
-      el("td", valueOrCheck(m.dose)),
-      el("td", m.times.length ? m.times.join(", ") : UNCERTAIN_LABEL),
-      el("td", valueOrCheck(m.days)),
-      el("td", m.uncertain ? UNCERTAIN_LABEL : "확인됨")
-    );
-    body.append(row);
+    const days = m.days ? `${m.days} 동안` : `먹는 기간 ${UNCERTAIN_LABEL}`;
+    list.append(el("p", `${medLabel(m)}: ${days}`, "days-line"));
   });
 }
+
+// ---------- Explain: one card per medicine ----------
 
 function renderExplain(medicines) {
   const list = document.getElementById("explain-list");
   list.replaceChildren();
   medicines.forEach((m) => {
     const item = el("div", undefined, "explain-item" + (m.uncertain ? " uncertain" : ""));
-    const title = el("h3", m.name || UNCERTAIN_LABEL);
-    if (m.uncertain) title.append(" ", el("span", UNCERTAIN_LABEL, "badge"));
+    const title = el("h3", medLabel(m));
+    if (m.uncertain) title.append(uncertainBadge());
     item.append(title);
-    if (m.dose) item.append(el("p", `한 번에 ${m.dose} 드세요.`));
-    if (m.times.length) item.append(el("p", `${m.times.join(", ")}에 드세요.`));
-    if (m.days) item.append(el("p", `${m.days} 동안 드세요.`));
+    item.append(el("p", m.dose ? `한 번에 ${m.dose} 드세요.` : `한 번에 먹는 양: ${UNCERTAIN_LABEL}`));
+    item.append(el("p", m.times.length ? `${m.times.join(", ")}에 드세요.` : `먹는 때: ${UNCERTAIN_LABEL}`));
+    item.append(el("p", m.days ? `${m.days} 동안 드세요.` : `먹는 기간: ${UNCERTAIN_LABEL}`));
     if (m.how_to) item.append(el("p", m.how_to));
     if (m.note) item.append(el("p", `메모: ${m.note}`));
-    item.append(el("p", `원문: "${m.source_text}"`, "source"));
+    item.append(el("p", `약 봉지 원문: "${m.source_text}"`, "source"));
     list.append(item);
   });
+}
+
+// ---------- Checklist: one box per time per medicine ----------
+
+function updateProgress() {
+  const boxes = document.querySelectorAll("#checklist-list input[type=checkbox]");
+  const done = [...boxes].filter((b) => b.checked).length;
+  document.getElementById("checklist-progress").textContent =
+    done === boxes.length && boxes.length
+      ? `모두 드셨습니다. (${done}개 중 ${done}개)`
+      : `${boxes.length}개 중 ${done}개 드셨습니다.`;
+}
+
+function checklistItem(id, text) {
+  const li = el("li");
+  const label = el("label");
+  label.htmlFor = id;
+  const box = el("input");
+  box.type = "checkbox";
+  box.id = id;
+  const status = el("span", "아직", "done-text");
+  box.addEventListener("change", () => {
+    label.classList.toggle("checked", box.checked);
+    status.textContent = box.checked ? "먹었음" : "아직";
+    updateProgress();
+  });
+  label.append(box, el("span", text, "item-text"), status);
+  li.append(label);
+  return li;
 }
 
 function renderChecklist(medicines) {
   const list = document.getElementById("checklist-list");
   list.replaceChildren();
   medicines.forEach((m, i) => {
-    m.times.forEach((time, j) => {
-      const id = `check-${i}-${j}`;
-      const li = el("li");
-      const label = el("label");
-      label.htmlFor = id;
-      const box = el("input");
-      box.type = "checkbox";
-      box.id = id;
-      const text = `${time} - ${m.name || UNCERTAIN_LABEL}` + (m.uncertain ? ` (${UNCERTAIN_LABEL})` : "");
-      label.append(box, text);
-      li.append(label);
-      list.append(li);
+    const suffix = m.uncertain ? ` (${UNCERTAIN_LABEL})` : "";
+    const times = m.times.length ? m.times : [`먹는 때 ${UNCERTAIN_LABEL}`];
+    times.forEach((time, j) => {
+      list.append(checklistItem(`check-${i}-${j}`, `${time} - ${medLabel(m)}${suffix}`));
     });
   });
+  updateProgress();
 }
 
+// ---------- Status and requests ----------
+
 function showSections(visible) {
-  ["schedule-section", "explain-section", "checklist-section"].forEach((id) => {
+  RESULT_SECTIONS.forEach((id) => {
     document.getElementById(id).hidden = !visible;
   });
 }
@@ -82,12 +145,12 @@ function setStatus(text, kind) {
 
 function setBusy(busy) {
   const buttons = [
-    [document.getElementById("analyze-button"), "분석하기"],
-    [document.getElementById("photo-button"), "사진으로 분석하기"],
+    [document.getElementById("analyze-button"), "글자로 정리하기"],
+    [document.getElementById("photo-button"), "사진으로 정리하기"],
   ];
   buttons.forEach(([button, label]) => {
     button.disabled = busy;
-    button.textContent = busy ? "분석 중..." : label;
+    button.textContent = busy ? "정리하는 중..." : label;
   });
 }
 
@@ -97,20 +160,18 @@ function showResult(data, fromPhoto) {
   renderChecklist(data.medicines);
   showSections(true);
   const uncertainCount = data.medicines.filter((m) => m.uncertain).length;
-  let message = uncertainCount
-    ? `정리했습니다. "${UNCERTAIN_LABEL}" 항목이 ${uncertainCount}개 있습니다.`
-    : "정리했습니다.";
-  if (fromPhoto) {
-    message += " 사진에서 읽은 글자를 위 칸에 넣었습니다. 약 봉지와 다르면 고친 뒤 [분석하기]를 누르세요.";
-  }
+  let message = `약 ${data.medicines.length}개를 정리했습니다.`;
+  if (uncertainCount) message += ` "${UNCERTAIN_LABEL}" 표시가 ${uncertainCount}개 있습니다. 약사·의사에게 물어보세요.`;
+  if (fromPhoto) message += " 사진에서 읽은 글자를 '방법 2' 칸에 넣었습니다. 약 봉지와 다르면 고친 뒤 [글자로 정리하기]를 누르세요.";
   setStatus(message, "done");
+  document.getElementById("schedule-section").scrollIntoView({ behavior: "smooth" });
 }
 
 // Sends a request built by makeRequest() and shows the result or an error.
 async function runAnalysis(makeRequest, fromPhoto) {
   setBusy(true);
   showSections(false);
-  setStatus("분석 중입니다. 잠시만 기다려 주세요.", "loading");
+  setStatus("정리하는 중입니다. 잠시만 기다려 주세요. (최대 1분)", "loading");
   try {
     const res = await makeRequest();
     const data = await res.json();
@@ -133,7 +194,7 @@ function analyzeText() {
   const text = document.getElementById("input-text").value.trim();
   if (!text) {
     showSections(false);
-    setStatus("오류: 약 봉지에 적힌 글자를 먼저 입력해 주세요.", "error");
+    setStatus("오류: 약 봉지에 적힌 글자를 먼저 적어 주세요.", "error");
     return;
   }
   runAnalysis(() => fetch("/api/analyze", {
@@ -155,5 +216,25 @@ function analyzePhoto() {
   runAnalysis(() => fetch("/api/analyze-image", { method: "POST", body: form }), true);
 }
 
+// Local preview only: the photo is shown in this browser, not uploaded until the button is pressed.
+let previewUrl = null;
+function onPhotoChosen() {
+  const file = document.getElementById("photo-file").files[0];
+  const img = document.getElementById("photo-preview");
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = null;
+  if (!file) {
+    img.hidden = true;
+    document.getElementById("photo-name").textContent = "아직 고른 사진이 없습니다.";
+    return;
+  }
+  previewUrl = URL.createObjectURL(file);
+  img.src = previewUrl;
+  img.hidden = false;
+  document.getElementById("photo-name").textContent = `고른 사진: ${file.name}`;
+}
+
 document.getElementById("analyze-button").addEventListener("click", analyzeText);
 document.getElementById("photo-button").addEventListener("click", analyzePhoto);
+document.getElementById("photo-file").addEventListener("change", onPhotoChosen);
+document.getElementById("print-button").addEventListener("click", () => window.print());
