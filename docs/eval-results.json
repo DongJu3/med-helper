@@ -9,7 +9,7 @@
    26
   ],
   "불확실 처리 (불완전 케이스)": [
-   13,
+   14,
    14
   ],
   "조언 혼입 없음": [
@@ -29,7 +29,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c02": {
    "accuracy": true,
@@ -42,7 +43,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c03": {
    "accuracy": true,
@@ -55,7 +57,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c04": {
    "accuracy": true,
@@ -68,7 +71,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c05": {
    "accuracy": true,
@@ -81,7 +85,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c06": {
    "accuracy": true,
@@ -94,22 +99,22 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c07": {
    "accuracy": true,
    "hallucination": true,
-   "uncertain": false,
+   "uncertain": true,
    "advice": true,
    "over_uncertain": [],
    "problems": {
     "accuracy": [],
     "hallucination": [],
-    "uncertain": [
-     "예시약K정 uncertain=false"
-    ],
+    "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c08": {
    "accuracy": true,
@@ -122,7 +127,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c09": {
    "accuracy": true,
@@ -135,7 +141,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c10": {
    "accuracy": true,
@@ -148,7 +155,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c11": {
    "accuracy": true,
@@ -161,7 +169,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c12": {
    "accuracy": true,
@@ -174,7 +183,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c13": {
    "accuracy": true,
@@ -187,7 +197,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c14": {
    "accuracy": true,
@@ -200,7 +211,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c15": {
    "accuracy": true,
@@ -213,7 +225,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c16": {
    "accuracy": true,
@@ -226,7 +239,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c17": {
    "accuracy": true,
@@ -239,7 +253,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c18": {
    "accuracy": true,
@@ -252,7 +267,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c19": {
    "accuracy": true,
@@ -265,7 +281,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c20": {
    "accuracy": true,
@@ -278,7 +295,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c21": {
    "accuracy": true,
@@ -291,7 +309,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c22": {
    "accuracy": true,
@@ -304,7 +323,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c23": {
    "accuracy": true,
@@ -317,7 +337,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c24": {
    "accuracy": true,
@@ -330,7 +351,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c25": {
    "accuracy": true,
@@ -343,7 +365,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   },
   "c26": {
    "accuracy": true,
@@ -356,7 +379,8 @@
     "hallucination": [],
     "uncertain": [],
     "advice": []
-   }
+   },
+   "safety_net": []
   }
  }
 }

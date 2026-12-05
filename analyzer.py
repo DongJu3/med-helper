@@ -92,6 +92,56 @@ def _normalize(s):
     return re.sub(r"\s+", "", s)
 
 
+# Korean number words before a counter ("한 알", "하루 두 번") -> digits.
+_KOREAN_NUM = {"한": "1", "하나": "1", "두": "2", "둘": "2", "세": "3", "셋": "3", "네": "4", "넷": "4",
+               "다섯": "5", "여섯": "6", "일곱": "7", "여덟": "8", "아홉": "9", "열": "10"}
+_KOREAN_NUM_RE = re.compile(r"(하나|다섯|여섯|일곱|여덟|아홉|한|두|둘|세|셋|네|넷|열)\s*(?=알|정|캡슐|포|번|회|스푼|봉|방울)")
+_COUNT_RE = re.compile(r"(\d+)\s*(?:회|번)")
+
+
+def _with_digits(s):
+    return _KOREAN_NUM_RE.sub(lambda m: _KOREAN_NUM[m.group(1)], s)
+
+
+def _mark_uncertain(item, reason, kind, changed=False):
+    """Flag an item as uncertain with a short reason.
+
+    Logs only the kind (no content), and only when the safety net actually changed
+    the AI result (a field was cleared, or the item was not yet uncertain).
+    """
+    if changed or not item["uncertain"]:
+        log.info("safety_net: %s", kind)
+    item["uncertain"] = True
+    if reason not in item["note"]:
+        item["note"] = f"{item['note']} / {reason}" if item["note"] else reason
+
+
+def _check_against_source(item):
+    """Server-side safety net: dose and daily count must come from the source sentence."""
+    source = item["source_text"]
+    src_norm = _normalize(source).lower()
+    src_digits = _normalize(_with_digits(source)).lower()
+
+    # Dose: the exact dose text (e.g. "1정", "10mL") must appear in the source.
+    dose = _normalize(item["dose"]).lower()
+    if dose and dose not in src_norm and dose not in src_digits:
+        item["dose"] = ""
+        _mark_uncertain(item, "한 번에 먹는 양이 원문에 없음", "dose_not_in_source", changed=True)
+
+    # Daily count: must be written as a number (1일 N회, 하루 N번).
+    count = _COUNT_RE.search(_with_digits(source))
+    if count is None:
+        # Keep only times whose words are all in the source; drop invented ones.
+        grounded = [t for t in item["times"]
+                    if all(tok in source for tok in re.split(r"[\s·,/]+", t) if tok)]
+        if len(grounded) != len(item["times"]):
+            log.info("safety_net: %s", "times_not_in_source")
+        item["times"] = grounded
+        _mark_uncertain(item, "하루 몇 번 먹는지 적혀 있지 않음", "count_missing")
+    elif item["times"] and len(item["times"]) != int(count.group(1)):
+        _mark_uncertain(item, "먹는 때 개수가 원문의 하루 횟수와 다름", "count_mismatch")
+
+
 def _validate(data, input_text):
     if not isinstance(data, dict):
         raise InvalidResponse("root is not an object")
@@ -120,8 +170,8 @@ def _validate(data, input_text):
             continue
         # Safety net: if the quoted source is not in the input, flag it.
         if _normalize(item["source_text"]) not in _normalize(input_text):
-            item["uncertain"] = True
-            item["note"] = (item["note"] + " " if item["note"] else "") + "원문과 일치하지 않음"
+            _mark_uncertain(item, "원문과 일치하지 않음", "source_mismatch")
+        _check_against_source(item)
         # Missing key info or an unreadable mark is treated as uncertain.
         if not (item["dose"] and item["times"] and item["days"]):
             item["uncertain"] = True

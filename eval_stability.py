@@ -11,7 +11,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 LATEST = BASE_DIR / "docs" / "eval-stability.md"
 CHECKS = ["accuracy", "hallucination", "uncertain", "advice"]
-FOCUS = ["c10", "c14", "c18", "c21", "c23", "c24", "c25", "c26"]
+FOCUS = ["c07", "c10", "c14", "c18", "c21", "c23", "c24", "c25", "c26"]
 
 
 def case_passed(checks):
@@ -36,6 +36,9 @@ def main(round_dir):
     for metric in runs[0]["metrics"]:
         vals = [f"{r['metrics'][metric][0]}/{r['metrics'][metric][1]}" for r in runs]
         lines.append(f"| {metric} | " + " | ".join(vals) + " |")
+    if any("safety_net" in c for r in runs for c in r["cases"].values()):
+        netted = [str(sum(1 for c in r["cases"].values() if c.get("safety_net"))) for r in runs]
+        lines.append("| 서버 안전장치가 보정한 케이스 수 | " + " | ".join(netted) + " |")
 
     stable = [cid for cid in case_ids if all(case_passed(r["cases"][cid]) for r in runs)]
     lines += ["", "## 안정성", "",

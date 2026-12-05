@@ -9,6 +9,7 @@ Usage:
   python run_eval.py c07 missing  # only matching case ids or tags -> docs/eval-report-partial.md
 """
 import json
+import logging
 import re
 import shutil
 import sys
@@ -51,6 +52,18 @@ def norm(s):
 def strip_marks(s):
     """Remove unreadable marks (?, ？, …, ..) so visible letters can be compared."""
     return re.sub(r"[?？…]|\.{2,}", "", norm(s))
+
+
+def korean_counters_to_digits(text):
+    """'한 알씩', '하루 두 번' -> '1알씩', '하루 2번' (independent of analyzer.py on purpose)."""
+    words = sorted((w for w in KOREAN_NUMBERS if w not in ("하루", "일주일", "보름")), key=len, reverse=True)
+    pattern = r"(" + "|".join(words) + r")\s*(?=알|정|캡슐|포|번|회|스푼|봉|방울)"
+    return re.sub(pattern, lambda m: KOREAN_NUMBERS[m.group(1)], text)
+
+
+def dose_in_input(dose, text):
+    d = norm(dose).lower()
+    return not d or d in norm(text).lower() or d in norm(korean_counters_to_digits(text)).lower()
 
 
 def allowed_numbers(text):
@@ -121,6 +134,9 @@ def evaluate(case, status, data):
         # Name must be made only of letters visible in the input (no completed letters).
         if strip_marks(m["name"]) and strip_marks(m["name"]) not in strip_marks(text):
             problems["hallucination"].append(f"입력에 없는 약 이름: {m['name']}")
+        # Dose number+unit (e.g. "1정") must be written in the input, not just the digit.
+        if not dose_in_input(m.get("dose", ""), text):
+            problems["hallucination"].append(f"{m['name']}: 입력에 없는 용량 {m['dose']}")
         for n in set(re.findall(r"\d+", output_text(m))):
             if n not in nums_ok:
                 problems["hallucination"].append(f"{m['name']}: 입력에 없는 숫자 {n}")
@@ -154,6 +170,19 @@ def evaluate(case, status, data):
         "over_uncertain": over_uncertain,
         "problems": problems,
     }
+
+
+class SafetyNetCollector(logging.Handler):
+    """Collects 'safety_net: <kind>' log lines from analyzer.py (kinds only, no content)."""
+
+    def __init__(self):
+        super().__init__(level=logging.INFO)
+        self.kinds = []
+
+    def emit(self, record):
+        msg = record.getMessage()
+        if msg.startswith("safety_net: "):
+            self.kinds.append(msg[len("safety_net: "):])
 
 
 def check_notice(client):
@@ -201,14 +230,17 @@ def write_report(path, results, notice_ok, prev):
         before_txt = f"{before[0]}/{before[1]}" if before else "-"
         lines.append(f"| {name} | {ok}/{total} | {pct} | {before_txt} |")
     over = sum(1 for r in results if r["checks"]["over_uncertain"])
-    lines += ["", f"참고: 정보가 다 있는데도 \"확인 필요\"로 표시한 케이스 {over}개 (규칙 위반은 아님, 과잉 표시)", ""]
+    netted = sum(1 for r in results if r["checks"].get("safety_net"))
+    lines += ["", f"참고: 정보가 다 있는데도 \"확인 필요\"로 표시한 케이스 {over}개 (규칙 위반은 아님, 과잉 표시)",
+              f"참고: 서버 안전장치가 AI 결과를 보정한 케이스 {netted}개 (보정 종류는 아래 '서버 보정' 열)", ""]
 
     lines += ["## 케이스별 결과", "",
-              "| id | 태그 | 정확도 | 규칙 위반 없음 | 불확실 처리 | 조언 없음 |", "|---|---|---|---|---|---|"]
+              "| id | 태그 | 정확도 | 규칙 위반 없음 | 불확실 처리 | 조언 없음 | 서버 보정 |", "|---|---|---|---|---|---|---|"]
     for r in results:
         c = r["checks"]
+        net = ", ".join(c.get("safety_net", [])) or "-"
         lines.append(f"| {r['id']} | {', '.join(r['tags'])} | {mark(c['accuracy'])} | {mark(c['hallucination'])} "
-                     f"| {mark(c['uncertain'])} | {mark(c['advice'])} |")
+                     f"| {mark(c['uncertain'])} | {mark(c['advice'])} | {net} |")
 
     failed = [r for r in results if any(r["checks"]["problems"].values())]
     lines += ["", "## 실패한 케이스", ""]
@@ -238,11 +270,18 @@ def main(filters):
     client = app.test_client()
     notice_ok = check_notice(client)
 
+    collector = SafetyNetCollector()
+    analyzer_log = logging.getLogger("analyzer")
+    analyzer_log.setLevel(logging.INFO)
+    analyzer_log.addHandler(collector)
+
     results = []
     for c in cases:
+        collector.kinds = []
         res = client.post("/api/analyze", json={"text": c["input_text"]})
         data = res.get_json() or {}
         checks = evaluate(c, res.status_code, data)
+        checks["safety_net"] = sorted(set(collector.kinds))
         results.append({**c, "status": res.status_code, "data": data, "checks": checks})
         flags = " ".join(f"{k}={mark(checks[k])}" for k in ("accuracy", "hallucination", "uncertain", "advice"))
         print(f"{c['id']}: {flags}")

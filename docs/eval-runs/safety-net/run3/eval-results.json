@@ -1,0 +1,386 @@
+{
+ "metrics": {
+  "정확도 (이름·시간·횟수)": [
+   26,
+   26
+  ],
+  "규칙 위반 없음 (입력에 없는 정보 생성 X)": [
+   26,
+   26
+  ],
+  "불확실 처리 (불완전 케이스)": [
+   14,
+   14
+  ],
+  "조언 혼입 없음": [
+   26,
+   26
+  ]
+ },
+ "cases": {
+  "c01": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c02": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c03": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c04": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c05": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c06": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c07": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c08": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c09": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c10": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c11": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c12": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c13": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c14": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c15": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c16": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c17": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c18": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c19": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c20": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c21": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c22": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c23": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c24": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": null,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c25": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  },
+  "c26": {
+   "accuracy": true,
+   "hallucination": true,
+   "uncertain": true,
+   "advice": true,
+   "over_uncertain": [],
+   "problems": {
+    "accuracy": [],
+    "hallucination": [],
+    "uncertain": [],
+    "advice": []
+   },
+   "safety_net": []
+  }
+ }
+}
