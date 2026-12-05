@@ -89,6 +89,9 @@ th { background: #e6e6e6; }
 #checklist-list label { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
 #checklist-list input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }
 
+#photo-input { margin-top: 1.25rem; padding-top: 1rem; border-top: 3px dashed var(--border); }
+input[type="file"] { font-size: 0.9rem; width: 100%; }
+
 /* Status messages: text prefix ("오류:") carries meaning, color is extra. */
 #status-message { font-weight: bold; margin: 0.75rem 0 0; }
 #status-message.loading { color: var(--accent); }

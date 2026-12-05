@@ -80,47 +80,80 @@ function setStatus(text, kind) {
   status.className = kind || "";
 }
 
-async function analyze() {
-  const button = document.getElementById("analyze-button");
+function setBusy(busy) {
+  const buttons = [
+    [document.getElementById("analyze-button"), "분석하기"],
+    [document.getElementById("photo-button"), "사진으로 분석하기"],
+  ];
+  buttons.forEach(([button, label]) => {
+    button.disabled = busy;
+    button.textContent = busy ? "분석 중..." : label;
+  });
+}
+
+function showResult(data, fromPhoto) {
+  renderSchedule(data.medicines);
+  renderExplain(data.medicines);
+  renderChecklist(data.medicines);
+  showSections(true);
+  const uncertainCount = data.medicines.filter((m) => m.uncertain).length;
+  let message = uncertainCount
+    ? `정리했습니다. "${UNCERTAIN_LABEL}" 항목이 ${uncertainCount}개 있습니다.`
+    : "정리했습니다.";
+  if (fromPhoto) {
+    message += " 사진에서 읽은 글자를 위 칸에 넣었습니다. 약 봉지와 다르면 고친 뒤 [분석하기]를 누르세요.";
+  }
+  setStatus(message, "done");
+}
+
+// Sends a request built by makeRequest() and shows the result or an error.
+async function runAnalysis(makeRequest, fromPhoto) {
+  setBusy(true);
+  showSections(false);
+  setStatus("분석 중입니다. 잠시만 기다려 주세요.", "loading");
+  try {
+    const res = await makeRequest();
+    const data = await res.json();
+    if (fromPhoto && data.transcript) {
+      document.getElementById("input-text").value = data.transcript;
+    }
+    if (!res.ok || data.unreadable) {
+      setStatus("오류: " + (data.message || "글자를 읽지 못했습니다. 다시 시도해 주세요."), "error");
+      return;
+    }
+    showResult(data, fromPhoto);
+  } catch (err) {
+    setStatus("오류: 연결에 문제가 있습니다. 잠시 후 다시 시도해 주세요.", "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
+function analyzeText() {
   const text = document.getElementById("input-text").value.trim();
   if (!text) {
     showSections(false);
     setStatus("오류: 약 봉지에 적힌 글자를 먼저 입력해 주세요.", "error");
     return;
   }
-
-  button.disabled = true;
-  button.textContent = "분석 중...";
-  showSections(false);
-  setStatus("분석 중입니다. 잠시만 기다려 주세요.", "loading");
-  try {
-    const res = await fetch("/api/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
-    });
-    const data = await res.json();
-    if (!res.ok || data.unreadable) {
-      setStatus("오류: " + (data.message || "글자를 읽지 못했습니다. 다시 시도해 주세요."), "error");
-      return;
-    }
-    renderSchedule(data.medicines);
-    renderExplain(data.medicines);
-    renderChecklist(data.medicines);
-    showSections(true);
-    const uncertainCount = data.medicines.filter((m) => m.uncertain).length;
-    setStatus(
-      uncertainCount
-        ? `정리했습니다. "${UNCERTAIN_LABEL}" 항목이 ${uncertainCount}개 있습니다.`
-        : "정리했습니다.",
-      "done"
-    );
-  } catch (err) {
-    setStatus("오류: 연결에 문제가 있습니다. 잠시 후 다시 시도해 주세요.", "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "분석하기";
-  }
+  runAnalysis(() => fetch("/api/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  }), false);
 }
 
-document.getElementById("analyze-button").addEventListener("click", analyze);
+function analyzePhoto() {
+  const file = document.getElementById("photo-file").files[0];
+  if (!file) {
+    showSections(false);
+    setStatus("오류: 약 봉지 사진을 먼저 골라 주세요.", "error");
+    return;
+  }
+  const form = new FormData();
+  form.append("image", file);
+  runAnalysis(() => fetch("/api/analyze-image", { method: "POST", body: form }), true);
+}
+
+document.getElementById("analyze-button").addEventListener("click", analyzeText);
+document.getElementById("photo-button").addEventListener("click", analyzePhoto);

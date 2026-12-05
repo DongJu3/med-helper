@@ -17,6 +17,13 @@
       <label for="input-text">약 봉지나 안내문에 적힌 글자를 그대로 적어 주세요.</label>
       <textarea id="input-text" rows="5" placeholder="예: 예시약A 1정씩 1일 2회 아침·저녁 식후"></textarea>
       <button id="analyze-button" type="button">분석하기</button>
+
+      <div id="photo-input">
+        <label for="photo-file">또는 약 봉지 사진을 골라 주세요.</label>
+        <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <button id="photo-button" type="button">사진으로 분석하기</button>
+      </div>
+
       <p id="status-message" role="status" aria-live="polite"></p>
     </section>
 
