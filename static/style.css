@@ -182,7 +182,10 @@ button:focus-visible, textarea:focus-visible, input:focus-visible {
   cursor: pointer;
 }
 #checklist-list input[type="checkbox"] { width: 1.5rem; height: 1.5rem; flex: none; }
-#checklist-list .done-text { font-weight: bold; margin-left: auto; }
+/* Text takes the free space and may break inside a long word on narrow screens,
+   so the status word never pushes out of the box. */
+#checklist-list .item-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#checklist-list .done-text { font-weight: bold; margin-left: auto; flex: none; }
 #checklist-list label.checked { background: var(--muted-bg); }
 #checklist-list label.checked .item-text { text-decoration: line-through; }
 
